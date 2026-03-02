@@ -54,49 +54,55 @@ const posts = [
         description: "В своём стремлении повысить качество жизни, они забывают, что начало повседневной работы по формированию позиции не даёт нам иного выбора, кроме определения приоретизации разума над эмоциями.",
         img: "image.png"
     }
-];
+]
 
-const feed = document.getElementById("feed");
+const feed = document.getElementById("feed")
 
 function createPost(post) {
-    const div = document.createElement("div");
-    div.classList.add("post");
+
+    const div = document.createElement("div")
+    div.classList.add("post")
 
     div.innerHTML = `
         <h2>${post.title}</h2>
         <p>${post.description}</p>
-        <img data-src="${post.img}" alt="${post.title}">
+        <img src="${post.img}"">
     `;
 
-    feed.appendChild(div);
+    feed.appendChild(div)
+
 }
 
 function loadPosts() {
-    posts.forEach(post => createPost(post));
-    lazyLoad();
+    posts.forEach(post => 
+        createPost(post)
+    )
+    lazyLoad()
 }
 
 function lazyLoad() {
-    const images = document.querySelectorAll("img[data-src]");
+    const images = document.querySelectorAll("img[data-src]")
 
     const observer = new IntersectionObserver((entries, observer) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
-                const img = entry.target;
-                img.src = img.dataset.src;
-                img.removeAttribute("data-src");
-                observer.unobserve(img);
+                const img = entry.target
+                img.src = img.dataset.src
+                img.removeAttribute("src")
+                observer.unobserve(img)
             }
-        });
-    });
+        })
+    })
 
-    images.forEach(img => observer.observe(img));
+    images.forEach(img => 
+        observer.observe(img)
+    )
 }
 
 window.addEventListener("scroll", () => {
     if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 100) {
-        loadPosts();
+        loadPosts()
     }
-});
+})
 
-loadPosts();
+loadPosts()
