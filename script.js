@@ -66,7 +66,7 @@ function createPost(post) {
     div.innerHTML = `
         <h2>${post.title}</h2>
         <p>${post.description}</p>
-        <img src="${post.img}"">
+        <img data-src="${post.img}"">
     `;
 
     feed.appendChild(div)
@@ -88,7 +88,7 @@ function lazyLoad() {
             if (entry.isIntersecting) {
                 const img = entry.target
                 img.src = img.dataset.src
-                img.removeAttribute("src")
+                img.removeAttribute("data-src")
                 observer.unobserve(img)
             }
         })
